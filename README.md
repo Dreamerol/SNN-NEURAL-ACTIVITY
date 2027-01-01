@@ -40,11 +40,10 @@ The same Izhikevich equations and Euler method as in this repository, ten times 
 
 
 
----
 
 
 
-
+<br>
 
 <br>
 
@@ -67,12 +66,6 @@ The same Izhikevich equations and Euler method as in this repository, ten times 
 
 
 
-
-
-
-<br>
-
-<br>
 
 
 
