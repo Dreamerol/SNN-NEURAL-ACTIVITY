@@ -690,11 +690,6 @@ A possible explanation is that chattering neurons generate groups of closely spa
 
 
 
-<br>
-
-
-
-
 <div align="center">
 
 <a href="https://github.com/Dreamerol/AI-STUDIO" target="_blank">
@@ -713,6 +708,9 @@ A possible explanation is that chattering neurons generate groups of closely spa
 
 
 <br><br>
+
+<br>
+
 
 
 
