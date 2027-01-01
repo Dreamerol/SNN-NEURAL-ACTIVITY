@@ -364,7 +364,7 @@ $$
 ### Gating Functions
 
 The functions $\alpha_m(V)$, $\beta_m(V)$, $\alpha_h(V)$, $\beta_h(V)$, $\alpha_n(V)$, and $\beta_n(V)$,<br>
-are voltage-dependent rate constants that determine how quickly the ion channels open and close.
+are voltage-dependent rate constants that determine how quickly the ion channels open and close. In them $V$ is the distance from the resting potential, which is -60 mV in this model.
 
 * $\alpha_m(V)$ – sodium channel activation rate
 * $\beta_m(V)$ – sodium channel deactivation rate
@@ -487,9 +487,9 @@ These parameters define how quickly the recovery variable changes ($a$, $b$), ho
 
 Spiking Neural Network Implementation
 
-In this project, a one-layer Spiking Neural Network (SNN) is implemented using Izhikevich neuron models. Each neuron is simulated using the Euler numerical method to solve the differential equations that describe the membrane potential and recovery dynamics.
+In this project, a layered Spiking Neural Network (SNN) is implemented using Izhikevich neuron models. Each neuron is simulated using the Euler numerical method to solve the differential equations that describe the membrane potential and recovery dynamics.
 
-The network receives the external input in the form of an applied current ($I$), which is first passed to the neurons as the initial input signal. After processing the current through the Izhikevich model equations, the neurons update their membrane potential ($v$), which is then used as the information transferred between neurons.
+The network receives the external input in the form of an applied current ($I$), which is first passed to the neurons as the initial input signal. After processing the current through the Izhikevich model equations, the neurons update their membrane potential ($v$). When it reaches the threshold, the neuron sends a spike, and the spikes are the information transferred between neurons: each one gives a short current to the next neurons, multiplied by the weight of the connection. The weights of this network are random; in the encoding example below they are found by training.
 
 The Euler method is used to numerically solve the Izhikevich differential equations because these nonlinear systems generally cannot be solved analytically. The numerical solution obtained from the differential system represents the dynamic state of the neuron and is used as the activation mechanism of the SNN. Instead of traditional activation functions, the membrane potential evolution and spike generation determine the output behavior of each neuron.
 
@@ -553,7 +553,7 @@ The generated frequency represents the number of spikes produced by the neuron d
 
 
 $$
-S(t)=e^{-\frac{|t-t_i|}{\tilde{t}}}W
+S(t)=e^{-\frac{t-t_i}{\tilde{t}}}W,\qquad t\ge t_i
 $$
 
 
@@ -573,13 +573,13 @@ where:
 
 ### Spike Decoding
 
-After processing through the SNN, the output spike frequency is converted back into a continuous value using the inverse frequency mapping:
+After processing through the SNN, the spikes of each neuron are counted and converted back into a continuous value, and the values of all neurons are averaged:
 
 <br>
 
 
 $$
-x_{decoded}=\frac{\alpha-\alpha_{min}}{\alpha_{max}-\alpha_{min}}
+x_{decoded}=\frac{N_{spikes}}{N_{max}}
 $$
 
 <br>
@@ -629,31 +629,19 @@ The performance of the different Izhikevich neuron types was evaluated using the
 
 
 
-| Neuron Type                 | MSE    |
-| --------------------------- | ------ |
-| Regular Spiking (RS)        | 1.8344 |
-| Intrinsically Bursting (IB) | 1.8486 |
-| Chattering (CH)             | 1.8198 |
-| Low Frequency + Chattering  | 1.7633 |
-
-
-
+| Neuron Type                 | Equal weights | After the training |
+| --------------------------- | ------------- | ------------------ |
+| Regular Spiking (RS)        | 0.2501        | 0.0062             |
+| Intrinsically Bursting (IB) | 0.1961        | 0.0045             |
+| Chattering (CH)             | 0.1160        | 0.0040             |
 
 <br>
 
+The training finds one weight for each of the five neurons. The results show that the **Chattering neuron provides the lowest error among the standard neuron types**, before and after the training. After the training the differences between the types are small, so the weights matter more than the type of the neuron.
 
+A possible explanation is that chattering neurons generate groups of closely spaced spikes, so they can represent large values with the same input.
 
-
-
-The results show that the **Chattering neuron provides the lowest error among the standard neuron types**, achieving better reconstruction accuracy compared to Regular Spiking and Intrinsically Bursting neurons. The combination of **Low Frequency and Chattering behavior achieves the lowest MSE**, indicating that this firing pattern provides the most suitable spike representation for the given task.
-
-A possible explanation is that chattering neurons generate groups of closely spaced spikes, allowing them to represent detailed temporal information in the input signal. However, using an excessively high firing frequency can negatively affect performance because it may introduce redundant spikes, increase noise in the spike representation, and make decoding less accurate. A very high spike rate does not necessarily contain more useful information and can reduce the efficiency of the encoding process.
-
-The Low Frequency + Chattering configuration provides a balance between temporal precision and spike efficiency. The lower firing rate prevents unnecessary spike generation, while the chattering behavior preserves important information through burst-based communication. This balance leads to a more accurate reconstruction of the original function and the lowest MSE value.
-
-
-
-
+<br>
 
 ---
 
