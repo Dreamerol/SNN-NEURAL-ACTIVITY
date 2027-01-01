@@ -183,6 +183,18 @@ The project also investigates different neuron firing patterns, analyzes the cha
 
 
 
+## 📈 The Network at Work
+
+<p align="center">
+  <img src="images/spiking-network.png" width="100%" alt="Mihaela Koseva (Михаела Косева) — Spiking Neural Networks: the spikes of each neuron in the network">
+</p>
+
+The chart shows 100 ms of a network with two layers of five Izhikevich neurons and one output neuron. Ten input spikes, one every 10 ms, go to the whole first layer. Each spike gives the next neurons a short current that decays exponentially ($\tau = 0.5$ ms) and is multiplied by the weight of the connection. A neuron sends its own spike only when its voltage reaches the threshold, so the information moves between the layers as the **timing and number of spikes**, not as voltage. The weights here are random; the output neuron answers with 15 spikes.
+
+**How the charts are made:** all simulation charts in this README are drawn with **Python** and **Matplotlib** from the results of the notebooks in this repository. The simulations use **NumPy**, and the training uses the Nelder–Mead method from **SciPy**.
+
+<br>
+
 ## Hodgkin–Huxley Model
 
 The membrane potential is governed by
@@ -373,6 +385,16 @@ are voltage-dependent rate constants that determine how quickly the ion channels
 * $\alpha_n(V)$ – potassium channel activation rate
 * $\beta_n(V)$ – potassium channel deactivation rate
 
+<br>
+
+### 📈 Simulation: From a Small Current to Repeated Spikes
+
+<p align="center">
+  <img src="images/hodgkin-huxley.png" width="100%" alt="Mihaela Koseva (Михаела Косева) — Spiking Neural Networks: Hodgkin–Huxley neuron with three different currents">
+</p>
+
+The four differential equations are solved with the Euler method, with a step of 0.01 ms. With $I = 0.01$ the membrane only moves a little away from the resting potential. With $I = 0.05$ it passes the threshold once, and with $I = 0.1$ the neuron fires again and again while the current is on. The sodium current makes the fast rise of each spike, and the slower potassium current brings the voltage back, below the resting level.
+
 
 
 
@@ -484,6 +506,16 @@ The firing behavior of Izhikevich neurons is controlled by the parameters $a$, $
 
 
 These parameters define how quickly the recovery variable changes ($a$, $b$), how the membrane potential resets after a spike ($c$), and how much the recovery variable is increased after a spike ($d$).
+
+<br>
+
+### 📈 Simulation: The Same Current, Four Firing Patterns
+
+<p align="center">
+  <img src="images/neuron-types.png" width="100%" alt="Mihaela Koseva (Михаела Косева) — Spiking Neural Networks: Regular Spiking, Intrinsically Bursting, Chattering and Fast Spiking neurons">
+</p>
+
+Every neuron gets the same constant current $I = 10$ for 30 ms; only the parameters $a$, $b$, $c$ and $d$ are different. RS has a large $d = 8$, so after each spike it needs a long time to recover. IB and CH have a higher reset voltage $c$, so the next spike comes quickly and they fire in groups. FS ($a = 0.1$, $b = 0.2$, $c = -65$, $d = 2$) recovers fast and keeps firing.
 
 Spiking Neural Network Implementation
 
@@ -619,6 +651,16 @@ where $y_i$ is the desired output and $\hat{y_i}$ is the reconstructed SNN outpu
 
 
 ## Results and Observations
+
+<br>
+
+### 📈 Training: Five Spiking Neurons Learn x²
+
+<p align="center">
+  <img src="images/learning-x2.png" width="100%" alt="Mihaela Koseva (Михаела Косева) — Spiking Neural Networks: five spiking neurons learn x²">
+</p>
+
+Each value of $x$ is encoded as a train of input spikes, and the answer is the average number of output spikes of the five neurons. The Nelder–Mead method looks for the five weights with the smallest Mean Squared Error, which falls from **0.1595** with equal weights to **0.0035** after the training. The number of spikes is a whole number, so the error has no useful gradient. That is why a method without derivatives is used.
 
 The performance of the different Izhikevich neuron types was evaluated using the Mean Squared Error (MSE) loss:
 
