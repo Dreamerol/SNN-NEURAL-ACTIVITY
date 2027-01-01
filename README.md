@@ -21,6 +21,20 @@
 
 <div align="center">
 
+<a href="https://dreamerol.github.io/APPLIED-AI-ENGINEER/live-neuron/" title="Mihaela Koseva (Михаела Косева) — Live Demo of a Spiking Neuron">
+  <img src="images/live-spiking-neuron.svg" width="100%" alt="Mihaela Koseva (Михаела Косева) — Live Spiking Neuron: the input current grows and the Izhikevich neuron answers with faster spikes">
+</a>
+
+### ▶ [Live Demo: change the current and watch the spikes](https://dreamerol.github.io/APPLIED-AI-ENGINEER/live-neuron/)
+
+The same Izhikevich equations and Euler method as in this repository, ten times slower than in the brain.
+
+</div>
+
+<br>
+
+<div align="center">
+
 <a href="https://github.com/Dreamerol/AI-STUDIO" target="_blank">
   <img 
     src="https://raw.githubusercontent.com/Dreamerol/Dreamerol/main/NN_23.JPG" 
