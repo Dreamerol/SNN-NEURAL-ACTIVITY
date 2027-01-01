@@ -11,7 +11,6 @@
   </a>
 </h1>
 
-
 </div>
 
 
@@ -40,6 +39,8 @@ The same Izhikevich equations and Euler method as in this repository, ten times 
 </div>
 
 
+
+---
 
 
 
@@ -173,9 +174,6 @@ alt="Mihaela Koseva (Михаела Косева) • Sofia University (Софи
 
 
 
-
-
-
 ---
 
 
@@ -191,10 +189,6 @@ alt="Mihaela Koseva (Михаела Косева) • Sofia University (Софи
 
 
 
-
-
-
-<br>
 
 
 
