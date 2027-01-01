@@ -39,7 +39,18 @@ The same Izhikevich equations and Euler method as in this repository, ten times 
 
 </div>
 
+
+
+
+
 <br>
+
+<br>
+
+<br>
+
+
+
 
 <div align="center">
 
@@ -59,7 +70,6 @@ The same Izhikevich equations and Euler method as in this repository, ten times 
 
 
 
-<br>
 
 <br>
 
